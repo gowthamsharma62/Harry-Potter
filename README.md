@@ -23,12 +23,11 @@
 ### 🌧️ Atmospheric Effects
 - Animated rain overlay
 - Floating magical particles
-- Hovering candles with flickering flames
 - Golden glow on image hover
 
 ### 🧭 Navigation
 - Sticky responsive navbar
-- 5 sections: Home, Gallery, Upload, Spells, About
+- Sections for Home, Gallery, Upload, Clips, Spells, and Books
 - Magical hover animations
 
 ### 🔮 Spells & Effects Control
@@ -58,24 +57,61 @@ npm start
 
 The application will be available at `http://localhost:3000`
 
+## Kokonut UI workspace
+
+The existing gallery remains an Express-served HTML app. A separate React, Vite,
+and Tailwind workspace is available for Kokonut UI components:
+
+```bash
+cd kokonut-ui
+npm run dev
+```
+
+Install components from the Kokonut UI registry from that directory:
+
+```bash
+npx shadcn@latest add @kokonutui/<component-name>
+```
+
 ## 📁 Project Structure
 
 ```
-Harry Potter/
+hogwarts-gallery/
 ├── public/
+│   ├── assets/             # Static assets grouped by section
+│   │   ├── books/covers/
+│   │   ├── home/
+│   │   └── shared/
 │   ├── css/
-│   │   └── style.css       # All magical styling
-│   ├── js/
-│   │   ├── app.js          # Main application logic
-│   │   └── rain.js         # Rain effect system
-│   └── index.html          # Main HTML file
+│   │   ├── sections/       # Section and shared style modules
+│   │   └── style.css       # Ordered CSS import manifest
+│   ├── js/                 # Section-specific application scripts
+│   │   ├── books/
+│   │   ├── gallery/
+│   │   ├── home/
+│   │   ├── layout/
+│   │   ├── shared/
+│   │   ├── spells/
+│   │   ├── upload/
+│   │   └── videos/
+│   ├── layout/
+│   │   └── index.html      # Main page shell
+│   ├── sections/           # HTML fragments grouped by section
+│   └── index.html          # Generated page served by Express
+├── scripts/
+│   └── build.js            # Assembles the section HTML fragments
 ├── data/
-│   └── images.json         # Image metadata storage
-├── uploads/                # Uploaded image files
+│   ├── images.json         # Image metadata storage
+│   └── videos.json         # Video metadata storage
+├── uploads/                # Uploaded image and video files
 ├── server.js              # Express backend
 ├── package.json
 └── README.md
 ```
+
+Run `npm run build` to regenerate `public/index.html` from the layout shell and
+section fragments. Both `npm start` and `npm run dev` build the page before
+starting the server.
 
 ## 🎨 Design Features
 
@@ -121,6 +157,4 @@ A fully functional Harry Potter-inspired magical image gallery, blending modern 
 ---
 
 *"It does not do to dwell on dreams and forget to live."* — Albus Dumbledore
-
-
 

@@ -1,0 +1,44 @@
+/* ================================================
+   HERO SECTION
+   ================================================ */
+
+.section-home {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  background: transparent;
+  min-height: 100vh;
+  padding-top: calc(var(--nav-height) + 2rem);
+  overflow: hidden;
+  padding-bottom: 6rem;
+}
+
+.section-home::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 30%, rgba(212, 175, 55, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Hide body overlay on home section to show video clearly */
+body:has(.section-home.active)::before {
+  opacity: 0.3;
+}
+
+body:has(.section-home.active)::after {
+  opacity: 0.5;
+}
+
+.section-home.active {
+  display: flex;
+  flex-direction: column;
+}
+
+body:has(.nav-link.active:not([data-section="home"])) .section-home .hero-title {
+  visibility: hidden;
+}
+

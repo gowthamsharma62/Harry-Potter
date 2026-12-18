@@ -1,0 +1,256 @@
+/* ================================================
+   MUSIC TOGGLE BUTTON
+   ================================================ */
+
+.music-toggle {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(26, 26, 36, 0.95), rgba(13, 13, 20, 0.98));
+  border: 2px solid #fffacd;
+  cursor: pointer;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(212, 175, 55, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.music-toggle::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    #fffacd 60deg,
+    transparent 120deg
+  );
+  opacity: 0;
+  animation: none;
+  z-index: -1;
+}
+
+.music-toggle.playing::before {
+  opacity: 1;
+  animation: rotate-glow 3s linear infinite;
+}
+
+@keyframes rotate-glow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.music-toggle:hover {
+  transform: scale(1.1);
+  border-color: #ffffe0;
+  box-shadow: 
+    0 6px 30px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(255, 250, 205, 0.4);
+}
+
+.music-toggle:active {
+  transform: scale(0.95);
+}
+
+/* Music Icons */
+.music-icon {
+  font-size: 1.5rem;
+  position: absolute;
+  transition: all 0.3s ease;
+}
+
+.music-icon.music-on {
+  opacity: 0;
+  transform: scale(0.5) rotate(-180deg);
+}
+
+.music-icon.music-off {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.music-toggle.playing .music-icon.music-on {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.music-toggle.playing .music-icon.music-off {
+  opacity: 0;
+  transform: scale(0.5) rotate(180deg);
+}
+
+/* Sound Wave Animation */
+.music-waves {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  height: 20px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.music-toggle.playing .music-waves {
+  opacity: 1;
+}
+
+.wave {
+  width: 4px;
+  background: #fffacd;
+  border-radius: 2px;
+  animation: wave-animation 0.8s ease-in-out infinite;
+}
+
+.wave:nth-child(1) {
+  height: 8px;
+  animation-delay: 0s;
+}
+
+.wave:nth-child(2) {
+  height: 16px;
+  animation-delay: 0.2s;
+}
+
+.wave:nth-child(3) {
+  height: 12px;
+  animation-delay: 0.4s;
+}
+
+@keyframes wave-animation {
+  0%, 100% {
+    transform: scaleY(0.5);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* Music Toggle States */
+.music-toggle.playing {
+  background: linear-gradient(145deg, rgba(42, 42, 58, 0.95), rgba(26, 26, 36, 0.98));
+  border-color: #ffffe0;
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(255, 250, 205, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.music-toggle .music-icon {
+  display: none;
+}
+
+.music-toggle.playing .music-icon.music-on {
+  display: block;
+  opacity: 0;
+}
+
+.music-toggle:not(.playing) .music-icon.music-off {
+  display: block;
+  opacity: 1;
+}
+
+.music-toggle:not(.playing) .music-waves {
+  display: none;
+}
+
+.music-toggle.playing .music-waves {
+  display: flex;
+}
+
+/* Tooltip */
+.music-toggle::after {
+  content: 'Click anywhere to start music';
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  background: rgba(26, 26, 36, 0.95);
+  border: 1px solid #fffacd;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: #fffacd;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.music-toggle.playing::after {
+  content: '🎵 Music Playing - Click to Mute';
+}
+
+.music-toggle:not(.playing)::after {
+  content: '🔇 Music Off - Click to Play';
+}
+
+.music-toggle:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Pulse animation when first loaded (to draw attention) */
+.music-toggle.attention {
+  animation: pulse-attention 2s ease-in-out 3;
+}
+
+@keyframes pulse-attention {
+  0%, 100% {
+    box-shadow: 
+      0 4px 20px rgba(0, 0, 0, 0.5),
+      0 0 30px rgba(255, 250, 205, 0.2);
+  }
+  50% {
+    box-shadow: 
+      0 4px 20px rgba(0, 0, 0, 0.5),
+      0 0 50px rgba(255, 250, 205, 0.6),
+      0 0 80px rgba(255, 250, 205, 0.3);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .music-toggle {
+    width: 50px;
+    height: 50px;
+    bottom: 20px;
+    right: 20px;
+  }
+  
+  .music-icon {
+    font-size: 1.25rem;
+  }
+  
+  .wave {
+    width: 3px;
+  }
+  
+  .music-toggle::after {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .music-toggle {
+    width: 45px;
+    height: 45px;
+    bottom: 15px;
+    right: 15px;
+  }
+}
+

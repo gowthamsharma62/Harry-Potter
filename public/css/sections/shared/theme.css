@@ -1,0 +1,78 @@
+/* ================================================
+   HOGWARTS MAGICAL GALLERY - WIZARDING WORLD THEME
+   ================================================ */
+
+/* CSS Variables - Magical Color Palette */
+:root {
+  /* Primary Colors */
+  --color-midnight: #0d0d14;
+  --color-dark-castle: #1a1a24;
+  --color-stone: #2a2a3a;
+  --color-parchment: #d4c4a8;
+  --color-parchment-light: #e8dcc8;
+  --color-parchment-dark: #b5a68a;
+  
+  /* Magical Accents */
+  --color-gold: #d4af37;
+  --color-gold-light: #f4d03f;
+  --color-gold-glow: rgba(212, 175, 55, 0.6);
+  --color-emerald: #2ecc71;
+  --color-emerald-dark: #1e8449;
+  --color-crimson: #c0392b;
+  --color-crimson-glow: rgba(192, 57, 43, 0.5);
+  --color-sapphire: #3498db;
+  --color-amethyst: #9b59b6;
+  
+  /* Gryffindor */
+  --gryffindor-red: #740001;
+  --gryffindor-gold: #d3a625;
+  
+  /* Slytherin */
+  --slytherin-green: #1a472a;
+  --slytherin-silver: #5d5d5d;
+  
+  /* Ravenclaw */
+  --ravenclaw-blue: #0e1a40;
+  --ravenclaw-bronze: #946b2d;
+  
+  /* Hufflepuff */
+  --hufflepuff-yellow: #ecb939;
+  --hufflepuff-black: #372e29;
+  
+  /* UI Colors */
+  --text-primary: #e8dcc8;
+  --text-secondary: #a09080;
+  --text-muted: #6a5a4a;
+  --border-color: rgba(212, 175, 55, 0.3);
+  --shadow-dark: rgba(0, 0, 0, 0.8);
+  --shadow-gold: rgba(212, 175, 55, 0.3);
+  
+  /* Gradients */
+  --gradient-dark: linear-gradient(180deg, #0d0d14 0%, #1a1a24 50%, #2a2a3a 100%);
+  --gradient-parchment: linear-gradient(135deg, #d4c4a8 0%, #b5a68a 100%);
+  --gradient-gold: linear-gradient(135deg, #d4af37 0%, #f4d03f 50%, #d4af37 100%);
+  --gradient-magical: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(46, 204, 113, 0.1) 100%);
+  
+  /* Typography */
+  --font-display: 'Cinzel Decorative', 'Cinzel', serif;
+  --font-body: 'Cormorant Garamond', 'Crimson Text', Georgia, serif;
+  --font-accent: 'Cinzel', serif;
+  
+  /* Spacing */
+  --nav-height: 70px;
+  --section-padding: 4rem;
+  
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-medium: 0.4s ease;
+  --transition-slow: 0.6s ease;
+  --transition-magical: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Night Mode Variations */
+body.night-mode {
+  --color-midnight: #050508;
+  --color-dark-castle: #0a0a10;
+  --color-stone: #15151f;
+}
+

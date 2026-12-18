@@ -1,0 +1,9 @@
+/* ================================================
+   NO ANIMATIONS MODE
+   ================================================ */
+
+body.no-animations * {
+  animation: none !important;
+  transition: none !important;
+}
+

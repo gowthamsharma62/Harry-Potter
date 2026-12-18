@@ -1,0 +1,73 @@
+<section id="upload" class="section section-upload">
+      <div class="section-header">
+        <h2 class="section-title">Wizard's Archive</h2>
+        <p class="section-description">Add new magical images to the enchanted collection</p>
+      </div>
+      
+      <div class="upload-container">
+        <!-- File Upload -->
+        <div class="upload-card">
+          <div class="upload-card-header">
+            <span class="upload-icon">📁</span>
+            <h3>Upload from Device</h3>
+          </div>
+          <div class="upload-dropzone" id="dropzone">
+            <div class="dropzone-content">
+              <div class="dropzone-icon">✨</div>
+              <p class="dropzone-text">Drag & drop your magical images here</p>
+              <p class="dropzone-subtext">or click to browse</p>
+              <p class="dropzone-formats">JPG, PNG, WEBP • Max 10MB per file • Multiple files allowed</p>
+            </div>
+            <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp" multiple hidden>
+          </div>
+          
+          <!-- Storage Info -->
+          <div id="storageInfo" class="storage-info">
+            <div class="storage-bar">
+              <div class="storage-used" id="storageUsed"></div>
+            </div>
+            <p class="storage-text">
+              <span id="storageUsedText">0 MB</span> / 1 GB used
+            </p>
+          </div>
+          <div id="uploadPreview" class="upload-preview hidden">
+            <div id="previewGrid" class="preview-grid">
+              <!-- Preview thumbnails will be added here -->
+            </div>
+            <div class="preview-summary">
+              <span id="previewCount">0 files selected</span>
+              <span id="previewTotalSize">0 MB</span>
+            </div>
+            <button id="clearPreview" class="btn-clear">✕ Clear All</button>
+          </div>
+          <button id="uploadBtn" class="btn btn-primary btn-upload" disabled>
+            <span class="btn-glow"></span>
+            Cast Upload Spell
+          </button>
+        </div>
+
+        <!-- URL Upload -->
+        <div class="upload-card">
+          <div class="upload-card-header">
+            <span class="upload-icon">🔗</span>
+            <h3>Add from URL</h3>
+          </div>
+          <div class="url-form">
+            <div class="form-group">
+              <label for="imageUrl">Image URL</label>
+              <input type="url" id="imageUrl" class="magical-input" placeholder="https://example.com/magical-image.jpg">
+            </div>
+            <div class="form-group">
+              <label for="imageName">Image Name (Optional)</label>
+              <input type="text" id="imageName" class="magical-input" placeholder="Hogwarts at Sunset">
+            </div>
+            <button id="addUrlBtn" class="btn btn-primary btn-upload">
+              <span class="btn-glow"></span>
+              Summon Image
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div id="uploadStatus" class="upload-status hidden"></div>
+    </section>

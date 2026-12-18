@@ -1,0 +1,267 @@
+/* ================================================
+   NAVIGATION BAR - Harry Potter Pill Style
+   ================================================ */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 2rem;
+  z-index: 1001;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+/* Logo in navbar */
+.navbar-logo {
+  position: absolute;
+  left: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.nav-logo-img {
+  width: auto;
+  height: 100px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+  transition: all 0.3s ease;
+  animation: logo-float 4s ease-in-out infinite;
+}
+
+.nav-logo-img:hover {
+  transform: scale(1.08);
+  filter: 
+    drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6))
+    drop-shadow(0 0 20px rgba(212, 175, 55, 0.4));
+}
+
+@keyframes logo-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* Navbar menu container - transparent, text only */
+.navbar-pill {
+  background: transparent;
+  backdrop-filter: none;
+  border-radius: 0;
+  padding: 0.5rem 1.5rem;
+  border: none;
+  box-shadow: none;
+  position: relative;
+}
+
+.navbar-menu {
+  display: flex;
+  list-style: none;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.nav-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.6rem 1.5rem;
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  transition: all 0.3s ease;
+  border-radius: 25px;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.nav-text {
+  position: relative;
+  z-index: 1;
+}
+
+/* Golden snitch indicator for active link */
+.nav-snitch {
+  position: absolute;
+  bottom: 0px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  font-size: 0.75rem;
+  color: var(--color-gold);
+  transition: all 0.3s ease;
+  opacity: 0;
+  filter: drop-shadow(0 0 8px var(--color-gold));
+}
+
+.nav-link.active .nav-snitch {
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+  animation: snitch-float 2s ease-in-out infinite;
+}
+
+@keyframes snitch-float {
+  0%, 100% { transform: translateX(-50%) scale(1) translateY(0); }
+  50% { transform: translateX(-50%) scale(1.1) translateY(-3px); }
+}
+
+.nav-link:hover {
+  color: #ffffff;
+  text-shadow: 
+    0 0 15px rgba(255, 255, 255, 0.6),
+    0 0 30px rgba(255, 255, 255, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.nav-link.active {
+  color: var(--color-gold);
+  text-shadow: 
+    0 0 15px var(--color-gold-glow),
+    0 0 25px rgba(212, 175, 55, 0.5),
+    0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+  border-radius: 2px;
+  box-shadow: 0 0 8px var(--color-gold-glow);
+}
+
+.nav-link:hover::after {
+  width: 70%;
+}
+
+.nav-link.active::after {
+  width: 0;
+}
+
+/* Mobile Menu Toggle */
+.navbar-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: rgba(20, 25, 30, 0.95);
+  border: 1px solid rgba(80, 90, 100, 0.3);
+  border-radius: 12px;
+  cursor: pointer;
+  padding: 0.75rem;
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.navbar-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--color-gold);
+  transition: all var(--transition-fast);
+  border-radius: 2px;
+}
+
+.navbar-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.navbar-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Responsive navbar */
+@media (max-width: 992px) {
+  .navbar-logo {
+    left: 1rem;
+  }
+  
+  .nav-logo-img {
+    height: 85px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.5rem 1rem;
+  }
+  
+  .navbar-logo {
+    position: fixed;
+    top: 0.5rem;
+    left: 1rem;
+    transform: none;
+  }
+  
+  .nav-logo-img {
+    height: 72px;
+  }
+  
+  .navbar-pill {
+    position: fixed;
+    top: auto;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.4rem 0.8rem;
+    max-width: calc(100% - 2rem);
+    background: rgba(15, 18, 22, 0.9);
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+  }
+  
+  .navbar-menu {
+    gap: 0;
+  }
+  
+  .nav-link {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.8rem;
+  }
+  
+  .navbar-toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-logo {
+    top: 0.3rem;
+    left: 0.5rem;
+  }
+  
+  .nav-logo-img {
+    height: 64px;
+  }
+  
+  .navbar-pill {
+    border-radius: 30px;
+    padding: 0.3rem 0.5rem;
+  }
+  
+  .nav-link {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.7rem;
+  }
+}
+

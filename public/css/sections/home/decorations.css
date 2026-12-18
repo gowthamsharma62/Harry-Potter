@@ -1,0 +1,233 @@
+/* ================================================
+   HARRY POTTER DECORATIVE ELEMENTS
+   ================================================ */
+
+.hp-decorations {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.hp-decoration {
+  position: absolute;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  overflow: visible;
+}
+
+.hp-decoration img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Decoration 1 - Top Left */
+.hp-decor-1 {
+  left: 2%;
+  top: 12%;
+  max-width: 120px;
+  width: 120px;
+  opacity: 0.9;
+  animation: decor-float-1 8s ease-in-out infinite;
+}
+
+.hp-decor-1 img {
+  filter: drop-shadow(0 6px 20px rgba(212, 175, 55, 0.4)) drop-shadow(0 3px 8px rgba(0, 0, 0, 0.4));
+}
+
+@keyframes decor-float-1 {
+  0%, 100% { transform: rotate(-3deg) translateY(0); }
+  50% { transform: rotate(3deg) translateY(-8px); }
+}
+
+/* Decoration 2 - Top Right */
+.hp-decor-2 {
+  right: 2%;
+  top: 10%;
+  max-width: 115px;
+  width: 115px;
+  opacity: 0.9;
+  animation: decor-float-2 7s ease-in-out infinite;
+}
+
+.hp-decor-2 img {
+  filter: drop-shadow(0 6px 18px rgba(212, 175, 55, 0.45));
+  mix-blend-mode: screen;
+}
+
+@keyframes decor-float-2 {
+  0%, 100% { transform: rotate(2deg) translateY(0); }
+  50% { transform: rotate(-2deg) translateY(-10px); }
+}
+
+/* Decoration 3 - Left Middle */
+.hp-decor-3 {
+  left: 1%;
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: 110px;
+  width: 110px;
+  opacity: 0.85;
+  animation: decor-float-3 9s ease-in-out infinite;
+}
+
+.hp-decor-3 img {
+  filter: drop-shadow(0 6px 15px rgba(0, 0, 0, 0.5));
+}
+
+@keyframes decor-float-3 {
+  0%, 100% { transform: translateY(-50%) rotate(-2deg); }
+  50% { transform: translateY(calc(-50% - 12px)) rotate(2deg); }
+}
+
+/* Decoration 4 - Right Middle */
+.hp-decor-4 {
+  right: 1%;
+  top: 55%;
+  transform: translateY(-50%);
+  max-width: 115px;
+  width: 115px;
+  opacity: 0.85;
+  animation: decor-float-4 8s ease-in-out infinite;
+}
+
+.hp-decor-4 img {
+  filter: drop-shadow(0 6px 18px rgba(212, 175, 55, 0.3)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+}
+
+@keyframes decor-float-4 {
+  0%, 100% { transform: translateY(-50%) rotate(3deg); }
+  50% { transform: translateY(calc(-50% + 10px)) rotate(-3deg); }
+}
+
+/* Decoration 5 - Bottom Left */
+.hp-decor-5 {
+  left: 3%;
+  bottom: 8%;
+  max-width: 110px;
+  width: 110px;
+  opacity: 0.85;
+  animation: decor-float-5 10s ease-in-out infinite;
+}
+
+.hp-decor-5 img {
+  filter: drop-shadow(0 6px 15px rgba(0, 0, 0, 0.5));
+}
+
+@keyframes decor-float-5 {
+  0%, 100% { transform: rotate(2deg) translateY(0); }
+  50% { transform: rotate(-3deg) translateY(8px); }
+}
+
+/* Decoration 6 - Bottom Right */
+.hp-decor-6 {
+  right: 3%;
+  bottom: 10%;
+  max-width: 105px;
+  width: 105px;
+  opacity: 0.85;
+  animation: decor-float-6 9s ease-in-out infinite;
+}
+
+.hp-decor-6 img {
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.5));
+}
+
+@keyframes decor-float-6 {
+  0%, 100% { transform: rotate(-2deg) translateY(0); }
+  50% { transform: rotate(2deg) translateY(10px); }
+}
+
+/* Responsive adjustments for HP decorations */
+@media (max-width: 1200px) {
+  .hp-decor-1, .hp-decor-2 {
+    max-width: 100px;
+    width: 100px;
+  }
+  
+  .hp-decor-3, .hp-decor-4 {
+    max-width: 95px;
+    width: 95px;
+  }
+  
+  .hp-decor-5, .hp-decor-6 {
+    max-width: 90px;
+    width: 90px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hp-decor-1 {
+    max-width: 80px;
+    width: 80px;
+    left: 1%;
+    top: 10%;
+    opacity: 0.8;
+  }
+  
+  .hp-decor-2 {
+    max-width: 75px;
+    width: 75px;
+    right: 1%;
+    opacity: 0.8;
+  }
+  
+  .hp-decor-3 {
+    max-width: 70px;
+    width: 70px;
+    opacity: 0.75;
+  }
+  
+  .hp-decor-4 {
+    max-width: 70px;
+    width: 70px;
+    opacity: 0.75;
+  }
+  
+  .hp-decor-5, .hp-decor-6 {
+    max-width: 65px;
+    width: 65px;
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 480px) {
+  .hp-decor-1 {
+    max-width: 60px;
+    width: 60px;
+    opacity: 0.75;
+  }
+  
+  .hp-decor-2 {
+    max-width: 55px;
+    width: 55px;
+    opacity: 0.75;
+  }
+  
+  .hp-decor-3, .hp-decor-4 {
+    display: none;
+  }
+  
+  .hp-decor-5, .hp-decor-6 {
+    max-width: 50px;
+    width: 50px;
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 768px) {
+  .hp-decorations {
+    display: block !important;
+  }
+
+  .hp-decoration:not(.hp-decor-2) {
+    display: none;
+  }
+
+  .hp-decor-2 {
+    max-width: 80px;
+    width: 80px;
+  }
+}
+

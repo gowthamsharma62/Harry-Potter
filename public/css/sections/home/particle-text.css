@@ -1,0 +1,226 @@
+/* ================================================
+   HERO STAGGERED ENTRANCE & HOVER GLOW STYLES
+   Pure CSS @keyframes — preserves existing fonts,
+   colours, layout, and background video.
+   ================================================ */
+
+.section-home .hero {
+  min-height: calc(100vh - var(--nav-height) - 2rem);
+  justify-content: center;
+  padding-top: 0.75rem;
+}
+
+.section-home .hero-content {
+  width: 100%;
+  max-width: min(1240px, 100%);
+  margin: 0 auto 1rem;
+  padding: 0 1rem;
+}
+
+.hero-rise-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ================================================
+   PURE CSS STAGGERED POP-UP ENTRANCE (starts at 10s)
+   1. Heading: 10s delay, 6s duration (ends at 16s)
+   2. Crest:   13s delay, 6s duration (ends at 19s)
+   3. Title:   18s delay, 6s duration (ends at 24s)
+   ================================================ */
+
+@keyframes hero-pop-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.section-home .hero-title,
+.section-home .hero-anim-heading {
+  margin-bottom: 0.9rem;
+  text-decoration: none;
+  border-bottom: none;
+  opacity: 0;
+  transform: translate3d(0, 40px, 0) scale(0.9);
+  filter: none !important;
+  will-change: opacity, transform;
+  animation: hero-pop-up 6s ease-out 10s forwards !important;
+}
+
+/* Keep inner text spans free of competing fade animations & stray underlines */
+.section-home .title-line {
+  margin-bottom: 0.35rem;
+  text-decoration: none;
+  border-bottom: none;
+  animation: none !important;
+  opacity: 0.95 !important;
+  transform: none !important;
+  filter: none !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.78);
+}
+
+.particle-text-host {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  overflow: visible;
+  text-decoration: none;
+  border-bottom: none;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Same font, size, and base gold glow on both "Wizarding World" and "Harry Potter" */
+.section-home .particle-text-label,
+.section-home .hero-harry-potter {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(2.4rem, 5.8vw, 5.3rem);
+  line-height: 1.04;
+  word-spacing: 0.2em;
+  letter-spacing: 0.04em;
+  padding-bottom: 0.06em;
+  text-decoration: none;
+  border-bottom: none;
+  background: linear-gradient(180deg, #fffdf2 0%, #f7e3a2 30%, #e0ba56 62%, #c9982c 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.85))
+          drop-shadow(0 0 16px rgba(212, 175, 55, 0.38));
+  transition: filter 0.35s ease;
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Brighter gold glow ONLY on :hover */
+.particle-text-host:hover .particle-text-label,
+.section-home .particle-text-label:hover,
+.section-home .hero-harry-potter:hover {
+  filter: drop-shadow(0 5px 18px rgba(0, 0, 0, 0.88))
+          drop-shadow(0 0 22px rgba(255, 226, 128, 0.72))
+          drop-shadow(0 0 44px rgba(212, 175, 55, 0.52));
+}
+
+/* Expanded transparent overlay for hover-only golden stardust particles */
+.particle-text-canvas {
+  position: absolute;
+  top: -54px;
+  right: -76px;
+  bottom: -54px;
+  left: -76px;
+  width: calc(100% + 152px);
+  height: calc(100% + 108px);
+  z-index: 2;
+  display: block;
+  pointer-events: none;
+}
+
+/* 2. Hogwarts crest image — starts at 13s, duration 6s (ends at 19s) */
+.section-home .hero-logo,
+.section-home .hero-anim-crest {
+  width: min(275px, 32vw);
+  margin: 0.25rem auto 1rem;
+  opacity: 0;
+  transform: translate3d(0, 40px, 0) scale(0.9);
+  will-change: opacity, transform;
+  filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.55))
+          drop-shadow(0 0 22px rgba(212, 175, 55, 0.28));
+  animation: hero-pop-up 6s ease-out 13s forwards !important;
+}
+
+/* 3. "Harry Potter" title — starts at 18s, duration 6s (ends at 24s) */
+.hero-bottom-title,
+.section-home .hero-anim-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0.2rem;
+  text-decoration: none;
+  border-bottom: none;
+  opacity: 0;
+  transform: translate3d(0, 40px, 0) scale(0.9);
+  will-change: opacity, transform;
+  animation: hero-pop-up 6s ease-out 18s forwards !important;
+}
+
+/* Ensure no stray underline or border-bottom under heading elements */
+.section-home .hero-title::after,
+.section-home .hero-title::before,
+.section-home .title-line::after,
+.section-home .title-line::before,
+.section-home .particle-text-host::after,
+.section-home .particle-text-host::before,
+.section-home .particle-text-label::after,
+.section-home .particle-text-label::before,
+.section-home .hero-bottom-title::after,
+.section-home .hero-bottom-title::before,
+.section-home .hero-harry-potter::after,
+.section-home .hero-harry-potter::before {
+  content: none;
+  border: none;
+}
+
+/* Keep the particle overlay hidden when switching away from Home */
+body:has(.nav-link.active:not([data-section="home"])) .particle-text-canvas {
+  visibility: hidden;
+}
+
+@media (max-width: 768px) {
+  .section-home .hero-content {
+    padding: 0 0.5rem;
+  }
+
+  .section-home .particle-text-label,
+  .section-home .hero-harry-potter {
+    font-size: clamp(2.05rem, 9.2vw, 3.3rem);
+    line-height: 1.06;
+    word-spacing: 0.14em;
+  }
+
+  .particle-text-canvas {
+    top: -36px;
+    right: -36px;
+    bottom: -36px;
+    left: -36px;
+    width: calc(100% + 72px);
+    height: calc(100% + 72px);
+  }
+
+  .section-home .hero-logo,
+  .section-home .hero-anim-crest {
+    width: min(245px, 64vw);
+    margin: 0.35rem auto 1rem;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .section-home .hero-title,
+  .section-home .hero-anim-heading,
+  .section-home .hero-logo,
+  .section-home .hero-anim-crest,
+  .hero-bottom-title,
+  .section-home .hero-anim-title,
+  .section-home .particle-text-label,
+  .section-home .hero-harry-potter,
+  .section-home .title-line {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .particle-text-canvas {
+    display: none;
+  }
+}

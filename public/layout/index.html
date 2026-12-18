@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hogwarts Magical Gallery | Wizard's World</title>
+  
+  <!-- Magical Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=MedievalSharp&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Background Music -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="/assets/shared/audio/background-music.mp3" type="audio/mpeg">
+    <source src="/assets/shared/audio/background-music.mp3" type="audio/mp3">
+  </audio>
+  
+  <!-- Music Toggle Button -->
+  <button id="musicToggle" class="music-toggle" aria-label="Toggle Music">
+    <span class="music-icon music-on">🎵</span>
+    <span class="music-icon music-off">🔇</span>
+    <span class="music-waves">
+      <span class="wave"></span>
+      <span class="wave"></span>
+      <span class="wave"></span>
+    </span>
+  </button>
+  
+  <!-- Tile Pattern Background -->
+  <div class="tile-background"></div>
+
+  <div class="video-background" id="homeVideo" aria-hidden="true">
+    <video id="bgVideo" autoplay muted loop playsinline preload="auto">
+      <source src="/assets/home/media/background.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+  </div>
+  
+  <!-- Rain Effect Container -->
+  <div id="rain-container" class="rain-active"></div>
+  
+  <!-- Lightning Storm Effect -->
+  <div id="storm-container">
+    <div class="storm-clouds"></div>
+    <div class="storm-clouds-layer2"></div>
+    <div class="storm-clouds-layer3"></div>
+    <div class="lightning-flash"></div>
+    <div class="thunder-glow"></div>
+    <!-- Lightning bolts will be generated dynamically -->
+  </div>
+  
+  <!-- Magical Particles -->
+  <div id="particles-container"></div>
+  
+  <!-- Navigation Bar - Harry Potter Pill Style -->
+  <nav class="navbar">
+    <!-- Logo on Left -->
+    <div class="navbar-logo">
+      <img src="/assets/shared/brand/navbar-logo-picsart.jpg" alt="Hogwarts logo" class="nav-logo-img">
+    </div>
+    
+    <!-- Navigation Pill -->
+    <div class="navbar-pill">
+      <ul class="navbar-menu">
+        <li><a href="#home" class="nav-link active" data-section="home">
+          <span class="nav-text">Home</span>
+          <span class="nav-snitch">⚡</span>
+        </a></li>
+        <li><a href="#gallery" class="nav-link" data-section="gallery">
+          <span class="nav-text">Gallery</span>
+        </a></li>
+        <li><a href="#upload" class="nav-link" data-section="upload">
+          <span class="nav-text">Upload</span>
+        </a></li>
+        <li><a href="#videos" class="nav-link" data-section="videos">
+          <span class="nav-text">Clips</span>
+        </a></li>
+        <li><a href="#spells" class="nav-link" data-section="spells">
+          <span class="nav-text">Spells</span>
+        </a></li>
+        <li><a href="#books" class="nav-link" data-section="books">
+          <span class="nav-text">Books</span>
+        </a></li>
+      </ul>
+    </div>
+    
+    <button class="navbar-toggle" aria-label="Toggle Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <!-- Home Section -->
+    <!-- include:home -->
+
+    
+
+    <!-- Acceptance Letter Hero -->
+    <!-- include:acceptance-letter -->
+
+    <!-- Gallery Section -->
+    <!-- include:gallery -->
+
+    <!-- Upload Section -->
+    <!-- include:upload -->
+
+    <!-- Videos Section -->
+    <!-- include:videos -->
+
+    <!-- Video Fullscreen Modal -->
+    <div id="videoLightbox" class="video-lightbox">
+      <div class="video-lightbox-overlay"></div>
+      
+      <!-- Control Buttons -->
+      <div class="video-lightbox-controls">
+        <button class="video-fullscreen-btn" id="videoFullscreenBtn" aria-label="Full Screen" title="Enter Full Screen">
+          ⛶
+        </button>
+      </div>
+      <button class="video-lightbox-close" aria-label="Close" title="Close Video">✕</button>
+      
+      <div class="video-lightbox-content">
+        <div class="video-lightbox-container">
+          <video id="fullscreenVideo" controls playsinline preload="auto">
+            <source src="" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-lightbox-info">
+          <h3 id="videoLightboxTitle"></h3>
+          <div class="video-lightbox-meta">
+            <span id="videoLightboxDate"></span>
+            <span id="videoLightboxSize"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spells Section -->
+    <!-- include:spells -->
+
+    <!-- Books Section -->
+    <!-- include:books -->
+
+        
+
+  </main>
+
+  <!-- include:book-reader-templates -->
+
+  <!-- Fullscreen Modal -->
+  <div id="lightbox" class="lightbox">
+    <div class="lightbox-overlay"></div>
+    <div class="lightbox-content">
+      <button class="lightbox-close" aria-label="Close">✕</button>
+      <button class="lightbox-nav lightbox-prev" aria-label="Previous">❮</button>
+      <button class="lightbox-nav lightbox-next" aria-label="Next">❯</button>
+      <div class="lightbox-image-container">
+        <img id="lightboxImage" src="" alt="">
+        <div class="lightbox-loading">
+          <div class="loading-spinner"></div>
+        </div>
+      </div>
+      <div class="lightbox-info">
+        <h3 id="lightboxTitle"></h3>
+        <div class="lightbox-meta">
+          <span id="lightboxDate"></span>
+          <span id="lightboxSize"></span>
+          <span id="lightboxSource"></span>
+        </div>
+      </div>
+      <div class="spell-flash"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <div id="bookReader" class="book-reader" aria-hidden="true" hidden>
+    <div class="book-reader-backdrop" data-reader-close></div>
+    <section class="book-reader-dialog" role="dialog" aria-modal="true" aria-label="Book reader" tabindex="-1">
+      <div id="bookReaderContent" class="book-reader-content"></div>
+    </section>
+  </div>
+
+  <script src="/js/shared/bootstrap.js"></script>
+  <script src="/js/books/reader.js"></script>
+  <script src="/js/home/motion.js"></script>
+  <script src="/js/home/background.js"></script>
+  <script src="/js/home/particle-text.js"></script>
+  <script src="/js/layout/navigation.js"></script>
+  <script src="/js/gallery/gallery.js"></script>
+  <script src="/js/upload/images.js"></script>
+  <script src="/js/gallery/lightbox.js"></script>
+  <script src="/js/spells/effects.js"></script>
+  <script src="/js/layout/music.js"></script>
+  <script src="/js/shared/utilities.js"></script>
+  <script src="/js/videos/videos.js"></script>
+  <script src="/js/home/rain.js"></script>
+</body>
+</html>

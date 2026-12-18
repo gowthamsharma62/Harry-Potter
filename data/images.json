@@ -190,5 +190,15 @@
     "uploadedAt": "2026-01-29T08:52:41.714Z",
     "source": "upload",
     "url": "/uploads/cea1b247-3642-494f-a2b6-463afad52f09.jpg"
+  },
+  {
+    "id": "7361f637-de4f-4b18-845b-6bf5f1eb22fc",
+    "fileName": "ChatGPT Image Jul 17, 2026, 04_02_53 PM.png",
+    "storedName": "8ffe28cc-1019-4d10-803f-3c9b36b49a05.png",
+    "fileSize": 2232913,
+    "mimeType": "image/png",
+    "uploadedAt": "2026-07-23T12:46:50.170Z",
+    "source": "upload",
+    "url": "/uploads/8ffe28cc-1019-4d10-803f-3c9b36b49a05.png"
   }
 ]

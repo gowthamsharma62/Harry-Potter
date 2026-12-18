@@ -1,0 +1,37 @@
+<section id="gallery" class="section section-gallery">
+      <div class="section-header">
+        <h2 class="section-title">The Enchanted Gallery</h2>
+        <p class="section-description">Behold the magical portraits and memories preserved within these ancient walls</p>
+        
+        <div class="gallery-controls">
+          <div class="sort-controls">
+            <label class="sort-label">Sort by:</label>
+            <select id="sortSelect" class="magical-select">
+              <option value="date-desc">Newest First</option>
+              <option value="date-asc">Oldest First</option>
+              <option value="size-desc">Largest First</option>
+              <option value="size-asc">Smallest First</option>
+            </select>
+          </div>
+          <div class="gallery-stats">
+            <span id="imageCount">0</span> magical images
+          </div>
+        </div>
+      </div>
+      
+      <div id="gallery-grid" class="gallery-grid">
+        <!-- Images will be loaded here -->
+      </div>
+      
+      <div id="gallery-empty" class="gallery-empty hidden">
+        <div class="empty-icon">📜</div>
+        <h3>The Archive is Empty</h3>
+        <p>No magical images have been stored yet. Be the first wizard to add one!</p>
+        <a href="#upload" class="btn btn-primary" data-section="upload">Add First Image</a>
+      </div>
+      
+      <div id="gallery-loading" class="gallery-loading hidden">
+        <div class="loading-spinner"></div>
+        <p>Summoning images...</p>
+      </div>
+    </section>

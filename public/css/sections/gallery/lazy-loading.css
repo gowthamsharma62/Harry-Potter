@@ -1,0 +1,37 @@
+/* ================================================
+   LAZY LOADING IMAGE PLACEHOLDER
+   ================================================ */
+
+.gallery-card-image.lazy {
+  background: var(--color-stone);
+  opacity: 0;
+  transition: opacity var(--transition-medium);
+}
+
+.gallery-card-image.lazy.loaded {
+  opacity: 1;
+}
+
+/* Loading shimmer effect */
+.gallery-card.loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    transparent 100%
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+

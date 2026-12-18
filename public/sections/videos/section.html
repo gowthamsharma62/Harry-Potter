@@ -1,0 +1,65 @@
+<section id="videos" class="section section-videos">
+      <div class="section-header">
+        <h2 class="section-title">The Pensieve Theatre</h2>
+        <p class="section-description">Behold magical memories captured in motion - relive the wizarding world's greatest moments</p>
+        
+        <div class="video-gallery-controls">
+          <div class="video-stats">
+            <span id="videoCount">0</span> magical recordings
+          </div>
+        </div>
+      </div>
+      
+      <!-- Video Upload Card -->
+      <div class="video-upload-container">
+        <div class="video-upload-card">
+          <div class="upload-card-header">
+            <span class="upload-icon">🎬</span>
+            <h3>Archive a Memory</h3>
+          </div>
+          <div class="video-upload-dropzone" id="videoDropzone">
+            <div class="dropzone-content">
+              <div class="dropzone-icon">🎞️</div>
+              <p class="dropzone-text">Drag & drop your magical recordings here</p>
+              <p class="dropzone-subtext">or click to browse</p>
+              <p class="dropzone-formats">MP4, WebM, OGG • Max 100MB per video</p>
+            </div>
+            <input type="file" id="videoFileInput" accept=".mp4,.webm,.ogg,video/mp4,video/webm,video/ogg" multiple hidden>
+          </div>
+          
+          <div id="videoUploadPreview" class="video-upload-preview hidden">
+            <div id="videoPreviewGrid" class="video-preview-grid">
+              <!-- Preview thumbnails will be added here -->
+            </div>
+            <div class="preview-summary">
+              <span id="videoPreviewCount">0 videos selected</span>
+              <span id="videoPreviewTotalSize">0 MB</span>
+            </div>
+            <button id="clearVideoPreview" class="btn-clear">✕ Clear All</button>
+          </div>
+          
+          <button id="videoUploadBtn" class="btn btn-primary btn-upload" disabled>
+            <span class="btn-glow"></span>
+            Store in Pensieve
+          </button>
+          
+          <div id="videoUploadStatus" class="upload-status hidden"></div>
+        </div>
+      </div>
+      
+      <!-- Video Gallery Grid -->
+      <div id="video-gallery-grid" class="video-gallery-grid">
+        <!-- Videos will be loaded here -->
+      </div>
+      
+      <div id="video-gallery-empty" class="gallery-empty hidden">
+        <div class="empty-icon">🎬</div>
+        <h3>The Pensieve is Empty</h3>
+        <p>No magical recordings have been stored yet. Be the first wizard to add one!</p>
+      </div>
+      
+      <div id="video-gallery-loading" class="gallery-loading hidden">
+        <div class="loading-spinner"></div>
+        <p>Summoning memories...</p>
+      </div>
+    </section>

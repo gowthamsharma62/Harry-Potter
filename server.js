@@ -2,7 +2,7 @@ const express = require('express');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID } = require('crypto');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -98,7 +98,7 @@ const storage = multer.diskStorage({
     cb(null, uploadsDir);
   },
   filename: (req, file, cb) => {
-    const uniqueName = `${uuidv4()}${path.extname(file.originalname)}`;
+    const uniqueName = `${randomUUID()}${path.extname(file.originalname)}`;
     cb(null, uniqueName);
   }
 });
@@ -129,7 +129,7 @@ const videoStorage = multer.diskStorage({
     cb(null, videoUploadsDir);
   },
   filename: (req, file, cb) => {
-    const uniqueName = `${uuidv4()}${path.extname(file.originalname)}`;
+    const uniqueName = `${randomUUID()}${path.extname(file.originalname)}`;
     cb(null, uniqueName);
   }
 });
@@ -232,7 +232,7 @@ app.post('/api/upload', (req, res) => {
     
     req.files.forEach(file => {
       const imageData = {
-        id: uuidv4(),
+        id: randomUUID(),
         fileName: file.originalname,
         storedName: file.filename,
         fileSize: file.size,
@@ -273,7 +273,7 @@ app.post('/api/add-url', async (req, res) => {
   }
 
   const imageData = {
-    id: uuidv4(),
+    id: randomUUID(),
     fileName: fileName || `Image from ${new URL(url).hostname}`,
     storedName: null,
     fileSize: 0,
@@ -355,7 +355,7 @@ app.post('/api/videos/upload', (req, res) => {
     
     req.files.forEach(file => {
       const videoData = {
-        id: uuidv4(),
+        id: randomUUID(),
         fileName: file.originalname,
         storedName: file.filename,
         fileSize: file.size,
@@ -416,6 +416,10 @@ app.use((error, req, res, next) => {
   res.status(500).json({ error: error.message });
 });
 
+app.get('/harry.html', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'sections', 'books', 'shelf.html'));
+});
+
 // Serve index.html for all other routes
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
@@ -425,5 +429,3 @@ app.listen(PORT, () => {
   console.log(`\n✨ Magical Gallery Server running at http://localhost:${PORT}`);
   console.log(`🏰 Welcome to Hogwarts Image Archive!\n`);
 });
-
-
