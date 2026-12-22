@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initLightningStorm();
   initBackgroundMusic();
   initBackgroundVideo();
-  initWandSparkles();
+  initFireTrailCursor();
   
   // Video Gallery
   initVideoUpload();

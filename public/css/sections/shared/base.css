@@ -13,11 +13,6 @@ html {
   font-size: 16px;
 }
 
-/* Harry Potter Wand Cursor */
-*, *::before, *::after {
-  cursor: url('/assets/shared/cursor/wand-cursor.cur'), auto;
-}
-
 body {
   font-family: var(--font-body);
   background: transparent;
@@ -25,7 +20,6 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   line-height: 1.6;
-  cursor: url('/assets/shared/cursor/wand-cursor.cur'), auto;
 }
 
 body.mobile-reduced-effects,
@@ -33,27 +27,19 @@ body.reduced-motion {
   scroll-behavior: auto;
 }
 
-/* Pointer cursor for clickable elements */
-a, button, .btn, .nav-link, .gallery-item, 
-input[type="submit"], input[type="button"],
-[role="button"], .clickable {
-  cursor: url('/assets/shared/cursor/wand-cursor.cur'), pointer;
-}
-
-/* Wand sparkle animation */
-@keyframes sparkle-burst {
-  0% {
-    transform: translate(0, 0) scale(1);
-    opacity: 1;
-  }
-  100% {
-    transform: translate(var(--tx), var(--ty)) scale(0);
-    opacity: 0;
+@media (hover: hover) and (pointer: fine) {
+  *, *::before, *::after {
+    cursor: none !important;
   }
 }
 
-.wand-sparkle {
-  animation: sparkle-burst 0.6s ease-out forwards;
+#fire-trail-cursor {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100000;
 }
 
 
