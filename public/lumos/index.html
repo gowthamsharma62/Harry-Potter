@@ -825,7 +825,6 @@
         if (result.error) throw result.error;
 
         cards.forEach(resetCard);
-        // Remove previously generated dynamic cards before re-rendering
         cards = cards.filter(function (c) {
           if (c.dataset.dynamic === 'true') {
             c.remove();
@@ -855,7 +854,6 @@
             showCloudImage(Number(key), latestBySlot[key]);
           });
 
-        // Display any extra images uploaded beyond the initial 11 slots
         overflowRows.forEach(function (row) {
           showCloudImage(cards.length, row);
         });
@@ -884,16 +882,33 @@
           if (upload.error) throw upload.error;
 
           var publicUrl = supabaseClient.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
-          // Keep slot_index within 0..10 if DB still has the old CHECK constraint
           var dbSlotIndex = index <= 10 ? index : 10;
-          var insert = await supabaseClient.from(TABLE).insert({
+          var payload = {
             slot_index: dbSlotIndex,
             file_path: path,
             public_url: publicUrl,
             file_name: file.name
-          }).select().single();
+          };
 
-          if (insert.error) {
+          var insert = await supabaseClient.from(TABLE).insert(payload).select().single();
+
+          // Backward-compatibility if the DB still has a legacy primary key on slot_index
+          if (insert.error && insert.error.code === '23505' && /lumos_images_pkey/i.test(insert.error.message || '')) {
+            var oldPath = card && card.dataset ? card.dataset.filePath : null;
+            var upsertRes = await supabaseClient
+              .from(TABLE)
+              .upsert(payload, { onConflict: 'slot_index' })
+              .select()
+              .single();
+            if (upsertRes.error) {
+              await supabaseClient.storage.from(BUCKET).remove([path]);
+              throw upsertRes.error;
+            }
+            if (oldPath && oldPath !== path) {
+              await supabaseClient.storage.from(BUCKET).remove([oldPath]);
+            }
+            insert = upsertRes;
+          } else if (insert.error) {
             await supabaseClient.storage.from(BUCKET).remove([path]);
             throw insert.error;
           }
@@ -909,7 +924,6 @@
         if (!selected.length) return;
         var completed = 0;
 
-        // Fill empty slots first, then automatically append new curved cards
         var emptyIndices = [];
         for (var j = firstIndex || 0; j < cards.length; j++) {
           if (!cards[j].classList.contains('has-image')) {
