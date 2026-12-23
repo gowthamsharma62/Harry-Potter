@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lumos — Magical Light Reveal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --spot-x: 50vw;
+      --spot-y: 50vh;
+      --spot-radius: 175px;
+      --gold: #f5d380;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: #000000;
+      color: #f5e6c8;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      html, body {
+        cursor: auto;
+      }
+    }
+
+    .font-wizarding {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Ambient floating golden dust canvas */
+    #dust-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Global Lumos spotlight cursor glow */
+    #lumos-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 340px;
+      height: 340px;
+      margin-left: -170px;
+      margin-top: -170px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 30;
+      transform: translate3d(var(--spot-x), var(--spot-y), 0);
+      background: radial-gradient(
+        circle,
+        rgba(255, 252, 232, 0.28) 0%,
+        rgba(245, 211, 128, 0.14) 24%,
+        rgba(212, 168, 70, 0.05) 52%,
+        rgba(0, 0, 0, 0) 75%
+      );
+      mix-blend-mode: screen;
+      transition: opacity 0.35s ease, width 0.25s ease, height 0.25s ease, margin 0.25s ease;
+    }
+
+    #lumos-core {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      margin-left: -6px;
+      margin-top: -6px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 31;
+      transform: translate3d(var(--spot-x), var(--spot-y), 0);
+      background: radial-gradient(circle, #ffffff 0%, #fff3c4 45%, rgba(245, 211, 128, 0) 100%);
+      box-shadow: 0 0 18px 5px rgba(255, 240, 190, 0.85), 0 0 42px 14px rgba(245, 200, 100, 0.35);
+      transition: opacity 0.25s ease;
+    }
+
+    /* Gallery layout */
+    .artifact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 6.5rem 1.5rem 8.5rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    @media (max-width: 1024px) {
+      .artifact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .artifact-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 5.5rem 1.25rem 9rem;
+      }
+    }
+
+    /* Curved artifact card */
+    .artifact-item {
+      position: relative;
+      border-radius: 32px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background-color: #000000;
+      user-select: none;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    /* When an image is uploaded, adapt the curved box to the picture's exact aspect ratio */
+    .artifact-item.has-image {
+      aspect-ratio: auto;
+      align-self: start;
+    }
+
+    .artifact-item.is-wide {
+      grid-column: span 2 / span 2;
+      aspect-ratio: 16 / 10;
+    }
+
+    .artifact-item.is-wide.has-image {
+      aspect-ratio: auto;
+    }
+
+    @media (max-width: 640px) {
+      .artifact-item,
+      .artifact-item.is-wide {
+        grid-column: span 1 / span 1;
+        border-radius: 26px;
+        aspect-ratio: 4 / 5;
+      }
+      .artifact-item.is-wide {
+        aspect-ratio: 16 / 10;
+      }
+      .artifact-item.has-image,
+      .artifact-item.is-wide.has-image {
+        aspect-ratio: auto;
+      }
+    }
+
+    /* Subtle obsidian placeholder visible only when empty & under the light */
+    .artifact-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      border-radius: inherit;
+      border: 1px dashed rgba(245, 211, 128, 0.22);
+      background: radial-gradient(circle at center, rgba(245, 211, 128, 0.05) 0%, rgba(0, 0, 0, 0) 70%);
+      color: rgba(245, 211, 128, 0.72);
+      z-index: 1;
+      transition: opacity 0.35s ease;
+    }
+
+    .artifact-item.has-image .artifact-placeholder {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Masked image layer: strictly visible inside the Lumos spotlight unless locked */
+    .artifact-media-wrap {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      z-index: 2;
+      -webkit-mask-image: radial-gradient(
+        circle var(--local-radius, var(--spot-radius)) at var(--local-x, -9999px) var(--local-y, -9999px),
+        #000000 0%,
+        rgba(0, 0, 0, 0.92) 38%,
+        rgba(0, 0, 0, 0.35) 68%,
+        transparent 100%
+      );
+      mask-image: radial-gradient(
+        circle var(--local-radius, var(--spot-radius)) at var(--local-x, -9999px) var(--local-y, -9999px),
+        #000000 0%,
+        rgba(0, 0, 0, 0.92) 38%,
+        rgba(0, 0, 0, 0.35) 68%,
+        transparent 100%
+      );
+      transition: filter 0.35s ease;
+    }
+
+    .artifact-item.is-locked .artifact-media-wrap,
+    body.lumos-maxima .artifact-media-wrap {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .artifact-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      display: block;
+      transition: opacity 0.45s ease, transform 0.6s ease;
+    }
+
+    .artifact-item.has-image .artifact-media-wrap {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      height: auto;
+    }
+
+    .artifact-item.has-image .artifact-img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      opacity: 1;
+    }
+
+    /* Organic edge vignette so curved cards melt naturally into pure black */
+    .artifact-vignette {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 3;
+      box-shadow: inset 0 0 58px 22px rgba(0, 0, 0, 0.88);
+    }
+
+    .artifact-item.is-locked .artifact-vignette {
+      box-shadow: inset 0 0 36px 10px rgba(0, 0, 0, 0.55), 0 0 34px rgba(245, 211, 128, 0.22);
+    }
+
+    .artifact-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 1.15rem 1.25rem;
+      text-align: center;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245, 211, 128, 0.9);
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+      opacity: 0;
+      z-index: 4;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .artifact-item.is-hovered .artifact-caption,
+    .artifact-item.is-locked .artifact-caption,
+    body.lumos-maxima .artifact-caption {
+      opacity: 1;
+    }
+
+    /* Subtle locked indicator */
+    .lock-badge {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      z-index: 5;
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.6rem;
+      border-radius: 9999px;
+      background: rgba(12, 10, 6, 0.72);
+      border: 1px solid rgba(245, 211, 128, 0.45);
+      color: #f5d380;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .artifact-item.is-locked .lock-badge {
+      opacity: 1;
+    }
+
+    /* Minimal floating glass control bar */
+    .control-bar {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 9999px;
+      background: rgba(10, 10, 12, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(245, 211, 128, 0.2);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85);
+      max-width: calc(100vw - 1.5rem);
+      overflow-x: auto;
+    }
+
+    .ctrl-btn {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f5e6c8;
+      padding: 0.45rem 0.85rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(245, 211, 128, 0.24);
+      background: rgba(255, 255, 255, 0.03);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(245, 211, 128, 0.16);
+      border-color: rgba(245, 211, 128, 0.65);
+      color: #fff6db;
+    }
+
+    .ctrl-btn.active {
+      background: rgba(245, 211, 128, 0.24);
+      border-color: rgba(245, 211, 128, 0.85);
+      color: #ffffff;
+    }
+
+    input[type="range"].lumos-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 86px;
+      height: 3px;
+      background: rgba(245, 211, 128, 0.28);
+      border-radius: 9999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].lumos-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background: #f5d380;
+      box-shadow: 0 0 10px rgba(245, 211, 128, 0.8);
+      cursor: pointer;
+    }
+
+    /* Toast notification */
+    #toast {
+      position: fixed;
+      top: 4.75rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 50;
+      padding: 0.45rem 1.05rem;
+      border-radius: 9999px;
+      background: rgba(14, 12, 8, 0.88);
+      border: 1px solid rgba(245, 211, 128, 0.35);
+      color: #f5e6c8;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    body.nox-mode #lumos-cursor,
+    body.nox-mode #lumos-core {
+      opacity: 0;
+    }
+
+    /* Per-card public delete button */
+    .delete-btn {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      z-index: 6;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.62rem;
+      border-radius: 9999px;
+      background: rgba(24, 8, 8, 0.78);
+      border: 1px solid rgba(255, 120, 120, 0.45);
+      color: #ffb8b8;
+      opacity: 0;
+      pointer-events: none;
+      cursor: pointer;
+      transition: opacity 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .artifact-item.has-image.is-hovered .delete-btn,
+    .artifact-item.has-image.is-locked .delete-btn,
+    body.lumos-maxima .artifact-item.has-image .delete-btn {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .delete-btn:hover {
+      background: rgba(140, 28, 28, 0.88);
+      border-color: rgba(255, 150, 150, 0.85);
+      color: #ffffff;
+    }
+
+    /* Loading state indicator */
+    .artifact-item.is-loading::after {
+      content: 'Casting...';
+      position: absolute;
+      inset: 0;
+      z-index: 7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #f5d380;
+      background: rgba(0, 0, 0, 0.62);
+      border-radius: inherit;
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle ambient golden dust -->
+  <canvas id="dust-canvas"></canvas>
+
+  <!-- Floating magical spotlight layers -->
+  <div id="lumos-cursor"></div>
+  <div id="lumos-core"></div>
+
+  <!-- Minimal Hogwarts Header -->
+  <header class="fixed top-0 left-0 right-0 z-20 text-center pt-5 pb-3 pointer-events-none">
+    <h1 class="font-wizarding text-lg sm:text-xl tracking-[0.42em] text-[#f5d380]/80 drop-shadow-[0_0_16px_rgba(245,211,128,0.35)]">
+      LUMOS
+    </h1>
+    <p class="font-editorial italic text-xs sm:text-sm tracking-[0.16em] text-[#e8d9b5]/45 mt-1">
+      Public Shared Gallery · Move your wand to reveal · Click any relic to lock its glow
+    </p>
+  </header>
+
+  <!-- Toast message -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Hidden file inputs for bulk & per-card uploads -->
+  <input id="bulk-upload" type="file" accept="image/*" multiple class="hidden" />
+  <input id="single-upload" type="file" accept="image/*" class="hidden" />
+
+  <!-- 11 Curved Artifact Boxes -->
+  <main id="artifact-gallery" class="artifact-grid">
+    <article class="artifact-item" data-index="0" data-title="Hogwarts Crest">
+      <div class="artifact-media-wrap">
+        <div class="artifact-placeholder">
+          <span class="font-wizarding text-xs tracking-[0.22em] uppercase mb-1">Hogwarts Crest</span>
+          <span class="font-editorial italic text-sm opacity-70">Click to place photo</span>
+        </div>
+        <img class="artifact-img" alt="Hogwarts Crest" />
+      </div>
+      <div class="artifact-vignette"></div>
+      <button class="delete-btn" type="button" title="Delete image">Delete</button>
+      <span class="lock-badge font-wizarding">Lit</span>
+      <div class="artifact-caption font-wizarding">Hogwarts Crest</div>
+    </article>
+
+    <article class="artifact-item is-wide" data-index="1" data-title="Platform 9¾">
+      <div class="artifact-media-wrap">
+        <div class="artifact-placeholder">
+          <span class="font-wizarding text-xs tracking-[0.22em] uppercase mb-1">Platform 9¾</span>
+          <span class="font-editorial italic text-sm opacity-70">Click to place photo</span>
+        </div>
+        <img class="artifact-img" alt="Platform 9 3/4 Ticket" />
+      </div>
+      <div class="artifact-vignette"></div>
+      <button class="delete-btn" type="button" title="Delete image">Delete</button>
+      <span class="lock-badge font-wizarding">Lit</span>
+      <div class="artifact-caption font-wizarding">Platform 9¾</div>
+    </article>
+
+    <article class="artifact-item" data-index="2" data-title="Owl Post">
+      <div class="artifact-media-wrap">
+        <div class="artifact-placeholder">
+          <span class="font-wizarding text-xs tracking-[0.22em] uppercase mb-1">Owl Post</span>
+          <span class="font-editorial italic text-sm opacity-70">Click to place photo</span>
+        </div>
+        <img class="artifact-img" alt="Owl Post" />
+      </div>
+      <div class="artifact-vignette"></div>
+      <button class="delete-btn" type="button" title="Delete image">Delete</button>
+      <span class="lock-badge font-wizarding">Lit</span>
+      <div class="artifact-caption font-wizarding">Owl Post</div>
+    </article>
+
+    <article class="artifact-item" data-index="3" data-title="Harry &amp; Hedwig">
+      <div class="artifact-media-wrap">
+        <div class="artifact-placeholder">
+          <span class="font-wizarding text-xs tracking-[0.22em] uppercase mb-1">Harry &amp; Hedwig</span>
+          <span class="font-editorial italic text-sm opacity-70">Click to place photo</span>
+        </div>
+        <img class="artifact-img" alt="Harry and Hedwig" />
+      </div>
+      <div class="artifact-vignette"></div>
+      <button class="delete-btn" type="button" title="Delete image">Delete</button>
+      <span class="lock-badge font-wizarding">Lit</span>
+      <div class="artifact-caption font-wizarding">Harry &amp; Hedwig</div>
+    </article>
+
+    <article class="artifact-item" data-index="4" data-title="Winter Flight">
+      <div class="artifact-media-wrap">
+        <div class="artifact-placeholder">
+          <span class="font-wizarding text-xs tracking-[0.22em] uppercase mb-1">Winter Flight</span>
+          <span class="font-editorial italic text-sm opacity-70">Click to place photo</span>
+        </div>
+        <img class="artifact-img" alt="Winter Flight" style="transform: rotate(-90deg) scale(1.25);" />
+      </div>
+      <div class="artifact-vignette"></div>
+      <button class="delete-btn" type="button" title="Delete image">Delete</button>
+      <span class="lock-badge font-wizarding">Lit</span>
+      <div class="artifact-caption font-wizarding">Winter Flight</div>
+    </article>
+
+    <article class="artifact-item is-wide" data-index="5" data-title="The Golden Snitch">
+      <div class="artifact-media-wrap">
+        <div class="artifact-placeholder">
+          <span class="font-wizarding text-xs tracking-[0.22em] uppercase mb-1">The Golden Snitch</span>
+          <span class="font-editorial italic text-sm opacity-70">Click to place photo</span>
+        </div>
+        <img class="artifact-img" alt="The Golden Snitch" />
+      </div>
+      <div class="artifact-vignette"></div>
+      <button class="delete-btn" type="button" title="Delete image">Delete</button>
+      <span class="lock-badge font-wizarding">Lit</span>
+      <div class="artifact-caption font-wizarding">The Golden Snitch</div>
+    </article>
+
+    <article class="artifact-item" data-index="6" data-title="Marauder's Map">
+      <div class="artifact-media-wrap">
+        <div class="artifact-placeholder">
+          <span class="font-wizarding text-xs tracking-[0.22em] uppercase mb-1">Marauder's Map</span>
+          <span class="font-editorial italic text-sm opacity-70">Click to place photo</span>
+        </div>
+        <img class="artifact-img" alt="Marauder's Map" />
+      </div>
+      <div class="artifact-vignette"></div>
+      <button class="delete-btn" type="button" title="Delete image">Delete</button>
+      <span class="lock-badge font-wizarding">Lit</span>
+      <div class="artifact-caption font-wizarding">Marauder's Map</div>
+    </article>
+
+    <article class="artifact-item" data-index="7" data-title="Elder Wand">
+      <div class="artifact-media-wrap">
+        <div class="artifact-placeholder">
+          <span class="font-wizarding text-xs tracking-[0.22em] uppercase mb-1">Elder Wand</span>
+          <span class="font-editorial italic text-sm opacity-70">Click to place photo</span>
+        </div>
+        <img class="artifact-img" alt="Elder Wand" />
+      </div>
+      <div class="artifact-vignette"></div>
+      <button class="delete-btn" type="button" title="Delete image">Delete</button>
+      <span class="lock-badge font-wizarding">Lit</span>
+      <div class="artifact-caption font-wizarding">Elder Wand</div>
+    </article>
+
+    <article class="artifact-item" data-index="8" data-title="Time-Turner">
+      <div class="artifact-media-wrap">
+        <div class="artifact-placeholder">
+          <span class="font-wizarding text-xs tracking-[0.22em] uppercase mb-1">Time-Turner</span>
+          <span class="font-editorial italic text-sm opacity-70">Click to place photo</span>
+        </div>
+        <img class="artifact-img" alt="Time-Turner" />
+      </div>
+      <div class="artifact-vignette"></div>
+      <button class="delete-btn" type="button" title="Delete image">Delete</button>
+      <span class="lock-badge font-wizarding">Lit</span>
+      <div class="artifact-caption font-wizarding">Time-Turner</div>
+    </article>
+
+    <article class="artifact-item" data-index="9" data-title="Deathly Hallows">
+      <div class="artifact-media-wrap">
+        <div class="artifact-placeholder">
+          <span class="font-wizarding text-xs tracking-[0.22em] uppercase mb-1">Deathly Hallows</span>
+          <span class="font-editorial italic text-sm opacity-70">Click to place photo</span>
+        </div>
+        <img class="artifact-img" alt="Deathly Hallows" />
+      </div>
+      <div class="artifact-vignette"></div>
+      <button class="delete-btn" type="button" title="Delete image">Delete</button>
+      <span class="lock-badge font-wizarding">Lit</span>
+      <div class="artifact-caption font-wizarding">Deathly Hallows</div>
+    </article>
+
+    <article class="artifact-item" data-index="10" data-title="Nimbus 2000">
+      <div class="artifact-media-wrap">
+        <div class="artifact-placeholder">
+          <span class="font-wizarding text-xs tracking-[0.22em] uppercase mb-1">Nimbus 2000</span>
+          <span class="font-editorial italic text-sm opacity-70">Click to place photo</span>
+        </div>
+        <img class="artifact-img" alt="Nimbus 2000" />
+      </div>
+      <div class="artifact-vignette"></div>
+      <button class="delete-btn" type="button" title="Delete image">Delete</button>
+      <span class="lock-badge font-wizarding">Lit</span>
+      <div class="artifact-caption font-wizarding">Nimbus 2000</div>
+    </article>
+  </main>
+
+  <!-- Minimal Control Bar -->
+  <nav class="control-bar" aria-label="Lumos controls">
+    <button id="btn-upload" class="ctrl-btn" type="button">Upload Pics</button>
+    <div class="flex items-center gap-2 px-1">
+      <label for="radius-slider" class="font-wizarding text-[10px] tracking-[0.14em] uppercase text-[#f5d380]/70 whitespace-nowrap">Beam</label>
+      <input id="radius-slider" class="lumos-slider" type="range" min="90" max="340" value="175" />
+    </div>
+    <button id="btn-nox" class="ctrl-btn" type="button">Nox</button>
+    <button id="btn-maxima" class="ctrl-btn" type="button">Lumos Maxima</button>
+    <button id="btn-clear" class="ctrl-btn" type="button">Clear All</button>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // Public Supabase configuration (no authentication required).
+      var SUPABASE_URL = 'https://wlwcukzaclxmjgkdoalz.supabase.co';
+      var SUPABASE_ANON_KEY = 'sb_publishable_IXwW-kvpoBK6hmDijezNfA_c6yTE_nV';
+      var BUCKET = 'lumos-images';
+      var TABLE = 'lumos_images';
+
+      var supabaseClient = null;
+      if (window.supabase && window.supabase.createClient) {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+
+      var gallery = document.getElementById('artifact-gallery');
+      var cards = Array.prototype.slice.call(
+        gallery ? gallery.querySelectorAll('.artifact-item') : document.querySelectorAll('.artifact-item')
+      );
+      var lumosCursor = document.getElementById('lumos-cursor');
+      var toastEl = document.getElementById('toast');
+      var bulkInput = document.getElementById('bulk-upload');
+      var singleInput = document.getElementById('single-upload');
+      var btnUpload = document.getElementById('btn-upload');
+      var btnNox = document.getElementById('btn-nox');
+      var btnMaxima = document.getElementById('btn-maxima');
+      var btnClear = document.getElementById('btn-clear');
+      var radiusSlider = document.getElementById('radius-slider');
+
+      var targetX = window.innerWidth / 2;
+      var targetY = window.innerHeight / 2;
+      var currentX = targetX;
+      var currentY = targetY;
+      var spotRadius = 175;
+      var isNox = false;
+      var isMaxima = false;
+      var activeUploadIndex = null;
+      var toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2600);
+      }
+
+      function safeFileName(name) {
+        return String(name || 'image').normalize('NFKD')
+          .replace(/[^a-zA-Z0-9._-]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .slice(-90) || 'image';
+      }
+
+      function makeId() {
+        if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID();
+        return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+      }
+
+      function resetCard(card) {
+        var img = card.querySelector('.artifact-img');
+        if (img) {
+          img.removeAttribute('src');
+          img.alt = card.dataset.title || 'Gallery image';
+        }
+        card.style.aspectRatio = '';
+        card.classList.remove('has-image', 'is-locked', 'is-loading');
+        delete card.dataset.cloudId;
+        delete card.dataset.filePath;
+      }
+
+      function bindCardEvents(card, idx) {
+        var delBtn = card.querySelector('.delete-btn');
+        if (delBtn) {
+          delBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            deleteSingleImage(card);
+          });
+        }
+        card.addEventListener('click', function () {
+          if (!card.classList.contains('has-image') && singleInput) {
+            activeUploadIndex = idx;
+            singleInput.value = '';
+            singleInput.click();
+            return;
+          }
+          card.classList.toggle('is-locked');
+        });
+        card.addEventListener('dblclick', function (e) {
+          e.preventDefault();
+          if (singleInput) {
+            activeUploadIndex = idx;
+            singleInput.value = '';
+            singleInput.click();
+          }
+        });
+      }
+
+      function createExtraCard(index, title) {
+        var card = document.createElement('article');
+        card.className = 'artifact-item';
+        card.dataset.index = String(index);
+        card.dataset.title = title || ('Relic ' + (index + 1));
+        card.dataset.dynamic = 'true';
+        card.innerHTML =
+          '<div class="artifact-media-wrap">' +
+            '<div class="artifact-placeholder">' +
+              '<span class="font-wizarding text-xs tracking-[0.22em] uppercase mb-1"></span>' +
+              '<span class="font-editorial italic text-sm opacity-70">Click to place photo</span>' +
+            '</div>' +
+            '<img class="artifact-img" alt="" />' +
+          '</div>' +
+          '<div class="artifact-vignette"></div>' +
+          '<button class="delete-btn" type="button" title="Delete image">Delete</button>' +
+          '<span class="lock-badge font-wizarding">Lit</span>' +
+          '<div class="artifact-caption font-wizarding"></div>';
+        var labelEl = card.querySelector('.artifact-placeholder span');
+        var captionEl = card.querySelector('.artifact-caption');
+        var imgEl = card.querySelector('.artifact-img');
+        if (labelEl) labelEl.textContent = card.dataset.title;
+        if (captionEl) captionEl.textContent = card.dataset.title;
+        if (imgEl) imgEl.alt = card.dataset.title;
+        if (gallery) gallery.appendChild(card);
+        cards.push(card);
+        bindCardEvents(card, index);
+        return card;
+      }
+
+      function ensureCard(index, title) {
+        while (cards.length <= index) {
+          createExtraCard(cards.length, cards.length === index ? title : undefined);
+        }
+        return cards[index];
+      }
+
+      function showCloudImage(index, row) {
+        var card = ensureCard(index, row && row.file_name ? row.file_name.replace(/\.[^.]+$/, '') : undefined);
+        if (!card || !row || !row.public_url) return;
+        var img = card.querySelector('.artifact-img');
+        if (!img) return;
+        img.onload = function () {
+          if (img.naturalWidth && img.naturalHeight) {
+            card.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight;
+          }
+        };
+        img.onerror = function () {
+          resetCard(card);
+        };
+        img.src = row.public_url;
+        img.alt = row.file_name || card.dataset.title || 'Gallery image';
+        card.classList.add('has-image');
+        if (row.id) {
+          card.dataset.cloudId = row.id;
+        }
+        card.dataset.filePath = row.file_path;
+      }
+
+      async function loadCloudGallery() {
+        if (!supabaseClient) {
+          showToast('Supabase SDK unavailable');
+          return;
+        }
+        var result = await supabaseClient
+          .from(TABLE)
+          .select('slot_index,file_path,public_url,file_name,created_at')
+          .order('created_at', { ascending: false });
+
+        if (result.error) throw result.error;
+
+        cards.forEach(resetCard);
+        // Remove previously generated dynamic cards before re-rendering
+        cards = cards.filter(function (c) {
+          if (c.dataset.dynamic === 'true') {
+            c.remove();
+            return false;
+          }
+          return true;
+        });
+
+        var latestBySlot = {};
+        var overflowRows = [];
+        (result.data || []).forEach(function (row) {
+          var idx = Number(row.slot_index);
+          if (Number.isInteger(idx) && idx >= 0) {
+            if (!latestBySlot[idx]) {
+              latestBySlot[idx] = row;
+            } else {
+              overflowRows.push(row);
+            }
+          } else {
+            overflowRows.push(row);
+          }
+        });
+
+        Object.keys(latestBySlot)
+          .sort(function (a, b) { return Number(a) - Number(b); })
+          .forEach(function (key) {
+            showCloudImage(Number(key), latestBySlot[key]);
+          });
+
+        // Display any extra images uploaded beyond the initial 11 slots
+        overflowRows.forEach(function (row) {
+          showCloudImage(cards.length, row);
+        });
+      }
+
+      async function uploadOne(file, index) {
+        if (!supabaseClient) throw new Error('Supabase SDK unavailable.');
+        if (!file.type || file.type.indexOf('image/') !== 0) {
+          throw new Error(file.name + ' is not an image.');
+        }
+        if (file.size > 10 * 1024 * 1024) {
+          throw new Error(file.name + ' exceeds the 10 MB limit.');
+        }
+
+        var title = file.name ? file.name.replace(/\.[^.]+$/, '') : 'Relic ' + (index + 1);
+        var card = ensureCard(index, title);
+        if (card) card.classList.add('is-loading');
+
+        try {
+          var path = 'public/' + makeId() + '-' + safeFileName(file.name);
+          var upload = await supabaseClient.storage.from(BUCKET).upload(path, file, {
+            cacheControl: '3600',
+            upsert: false,
+            contentType: file.type
+          });
+          if (upload.error) throw upload.error;
+
+          var publicUrl = supabaseClient.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+          // Keep slot_index within 0..10 if DB still has the old CHECK constraint
+          var dbSlotIndex = index <= 10 ? index : 10;
+          var insert = await supabaseClient.from(TABLE).insert({
+            slot_index: dbSlotIndex,
+            file_path: path,
+            public_url: publicUrl,
+            file_name: file.name
+          }).select().single();
+
+          if (insert.error) {
+            await supabaseClient.storage.from(BUCKET).remove([path]);
+            throw insert.error;
+          }
+
+          showCloudImage(index, insert.data);
+        } finally {
+          if (card) card.classList.remove('is-loading');
+        }
+      }
+
+      async function uploadFiles(files, firstIndex) {
+        var selected = Array.prototype.slice.call(files || []);
+        if (!selected.length) return;
+        var completed = 0;
+
+        // Fill empty slots first, then automatically append new curved cards
+        var emptyIndices = [];
+        for (var j = firstIndex || 0; j < cards.length; j++) {
+          if (!cards[j].classList.contains('has-image')) {
+            emptyIndices.push(j);
+          }
+        }
+
+        for (var i = 0; i < selected.length; i++) {
+          var targetIndex = i < emptyIndices.length ? emptyIndices[i] : cards.length;
+          try {
+            await uploadOne(selected[i], targetIndex);
+            completed++;
+          } catch (error) {
+            console.error(error);
+            showToast('Upload error: ' + (error.message || 'Unknown error'));
+            break;
+          }
+        }
+        if (completed) {
+          showToast('Uploaded ' + completed + ' ' + (completed === 1 ? 'photo' : 'photos') + ' publicly');
+        }
+      }
+
+      async function deleteSingleImage(card) {
+        if (!supabaseClient) return;
+        var path = card.dataset.filePath;
+        if (!path) {
+          resetCard(card);
+          return;
+        }
+        card.classList.add('is-loading');
+        try {
+          await supabaseClient.storage.from(BUCKET).remove([path]);
+          var del = await supabaseClient.from(TABLE).delete().eq('file_path', path);
+          if (del.error) throw del.error;
+          await loadCloudGallery();
+          showToast('Image deleted from public gallery');
+        } catch (err) {
+          console.error(err);
+          showToast('Delete failed: ' + (err.message || 'Unknown error'));
+        } finally {
+          card.classList.remove('is-loading');
+        }
+      }
+
+      async function clearAllCloudImages() {
+        if (!supabaseClient) return;
+        try {
+          var result = await supabaseClient.from(TABLE).select('file_path');
+          if (result.error) throw result.error;
+          var rows = result.data || [];
+          if (!rows.length) {
+            showToast('Gallery is already empty');
+            return;
+          }
+          var paths = rows.map(function (r) { return r.file_path; }).filter(Boolean);
+          if (paths.length) {
+            await supabaseClient.storage.from(BUCKET).remove(paths);
+            var del = await supabaseClient.from(TABLE).delete().in('file_path', paths);
+            if (del.error) throw del.error;
+          }
+          cards.forEach(resetCard);
+          showToast('All public gallery images cleared');
+        } catch (err) {
+          console.error(err);
+          showToast('Clear failed: ' + (err.message || 'Unknown error'));
+        }
+      }
+
+      /* --- Upload & Clear Listeners --- */
+      if (btnUpload && bulkInput) {
+        btnUpload.addEventListener('click', function () {
+          bulkInput.value = '';
+          bulkInput.click();
+        });
+        bulkInput.addEventListener('change', function (e) {
+          uploadFiles(e.target.files, 0);
+        });
+      }
+
+      if (singleInput) {
+        singleInput.addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file || activeUploadIndex === null) return;
+          var idx = activeUploadIndex;
+          activeUploadIndex = null;
+          uploadOne(file, idx).then(function () {
+            showToast('Photo shared in slot ' + (idx + 1));
+          }).catch(function (err) {
+            showToast('Upload error: ' + (err.message || 'Unknown error'));
+          });
+        });
+      }
+
+      if (btnClear) {
+        btnClear.addEventListener('click', function () {
+          clearAllCloudImages();
+        });
+      }
+
+      /* --- Card Click to Lock Glow / Upload when Empty / Delete --- */
+      cards.forEach(function (card, idx) {
+        bindCardEvents(card, idx);
+      });
+
+      /* --- Controls --- */
+      if (radiusSlider) {
+        radiusSlider.addEventListener('input', function () {
+          spotRadius = parseInt(radiusSlider.value, 10) || 175;
+          document.documentElement.style.setProperty('--spot-radius', spotRadius + 'px');
+          var size = spotRadius * 2;
+          if (lumosCursor) {
+            lumosCursor.style.width = size + 'px';
+            lumosCursor.style.height = size + 'px';
+            lumosCursor.style.marginLeft = -spotRadius + 'px';
+            lumosCursor.style.marginTop = -spotRadius + 'px';
+          }
+        });
+      }
+
+      if (btnNox) {
+        btnNox.addEventListener('click', function () {
+          isNox = !isNox;
+          document.body.classList.toggle('nox-mode', isNox);
+          btnNox.classList.toggle('active', isNox);
+          if (isNox && isMaxima) {
+            isMaxima = false;
+            document.body.classList.remove('lumos-maxima');
+            if (btnMaxima) btnMaxima.classList.remove('active');
+          }
+          showToast(isNox ? 'Nox — Darkness restored' : 'Lumos — Wand lit');
+        });
+      }
+
+      if (btnMaxima) {
+        btnMaxima.addEventListener('click', function () {
+          isMaxima = !isMaxima;
+          document.body.classList.toggle('lumos-maxima', isMaxima);
+          btnMaxima.classList.toggle('active', isMaxima);
+          if (isMaxima && isNox) {
+            isNox = false;
+            document.body.classList.remove('nox-mode');
+            if (btnNox) btnNox.classList.remove('active');
+          }
+          showToast(isMaxima ? 'Lumos Maxima' : 'Spotlight mode');
+        });
+      }
+
+      /* --- Pointer & Touch Tracking --- */
+      function updateTarget(x, y) { targetX = x; targetY = y; }
+      window.addEventListener('mousemove', function (e) { updateTarget(e.clientX, e.clientY); }, { passive: true });
+      window.addEventListener('touchstart', function (e) {
+        if (e.touches && e.touches[0]) updateTarget(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      window.addEventListener('touchmove', function (e) {
+        if (e.touches && e.touches[0]) updateTarget(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      /* --- Ambient Floating Golden Dust Canvas --- */
+      var canvas = document.getElementById('dust-canvas');
+      var ctx = canvas ? canvas.getContext('2d') : null;
+      var particles = [];
+
+      function resizeCanvas() {
+        if (!canvas) return;
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function initParticles() {
+        particles = [];
+        var count = Math.min(48, Math.floor(window.innerWidth / 28));
+        for (var i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: Math.random() * 1.6 + 0.5,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: -Math.random() * 0.25 - 0.05,
+            alpha: Math.random() * 0.45 + 0.1
+          });
+        }
+      }
+
+      resizeCanvas();
+      initParticles();
+      window.addEventListener('resize', function () {
+        resizeCanvas();
+        initParticles();
+      });
+
+      /* --- Load Public Cloud Gallery on Startup --- */
+      loadCloudGallery().catch(function (err) {
+        console.error(err);
+        showToast('Could not load cloud gallery: ' + (err.message || 'Check Supabase SQL setup'));
+      });
+
+      /* --- Main Animation Loop --- */
+      function animate() {
+        currentX += (targetX - currentX) * 0.16;
+        currentY += (targetY - currentY) * 0.16;
+
+        document.documentElement.style.setProperty('--spot-x', currentX.toFixed(1) + 'px');
+        document.documentElement.style.setProperty('--spot-y', currentY.toFixed(1) + 'px');
+
+        cards.forEach(function (card) {
+          var rect = card.getBoundingClientRect();
+          if (isNox) {
+            card.style.setProperty('--local-radius', '0px');
+            card.classList.remove('is-hovered');
+            return;
+          }
+          var lx = currentX - rect.left;
+          var ly = currentY - rect.top;
+          card.style.setProperty('--local-x', lx.toFixed(1) + 'px');
+          card.style.setProperty('--local-y', ly.toFixed(1) + 'px');
+
+          var inside = lx >= 0 && lx <= rect.width && ly >= 0 && ly <= rect.height;
+          card.classList.toggle('is-hovered', inside);
+          card.style.setProperty('--local-radius', (inside ? spotRadius * 1.12 : spotRadius) + 'px');
+        });
+
+        if (ctx && canvas) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < -10) {
+              p.y = canvas.height + 10;
+              p.x = Math.random() * canvas.width;
+            }
+            if (p.x < -10) p.x = canvas.width + 10;
+            if (p.x > canvas.width + 10) p.x = -10;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(245, 211, 128, ' + p.alpha + ')';
+            ctx.fill();
+          }
+        }
+
+        window.requestAnimationFrame(animate);
+      }
+
+      window.requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>

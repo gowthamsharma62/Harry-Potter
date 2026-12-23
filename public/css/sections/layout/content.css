@@ -22,9 +22,25 @@
   display: block;
 }
 
+.section-lumos {
+  padding: 0;
+  min-height: 100vh;
+  background: #000;
+  overflow: hidden;
+}
+
+.lumos-frame {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  border: 0;
+  background: #000;
+}
+
 /* Keep section content readable while the shared video remains visible. */
 #gallery,
 #stories,
+#lumos,
 #upload,
 #spells,
 #about,

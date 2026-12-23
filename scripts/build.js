@@ -9,6 +9,7 @@ const sections = {
   home: 'sections/home/section.html',
   'acceptance-letter': 'sections/acceptance/section.html',
   gallery: 'sections/gallery/section.html',
+  lumos: 'sections/lumos/section.html',
   upload: 'sections/upload/section.html',
   videos: 'sections/videos/section.html',
   spells: 'sections/spells/section.html',
